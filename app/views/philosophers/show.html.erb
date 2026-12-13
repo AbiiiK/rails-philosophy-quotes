@@ -1,0 +1,69 @@
+<!-- Philosopher detail page showing comprehensive information including biography, lifespan, and all associated quotes with management options -->
+<div class="container mt-5" style="max-width: 860px;">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">Philosopher Details</h1>
+    <div class="d-flex gap-2">
+      <%= link_to "← Back", (request.referer || philosophers_path), class: "btn btn-outline-secondary" %>
+      <% if logged_in? && is_administrator? %>
+        <%= link_to "Edit", edit_philosopher_path(@philosopher), class: "btn btn-outline-primary" %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-body">
+      <p><strong>First name:</strong> <%= @philosopher.first_name.presence || "—" %></p>
+      <p><strong>Last name:</strong> <%= @philosopher.last_name.presence || "—" %></p>
+
+      <% if @philosopher.birth_year.present? || @philosopher.death_year.present? %>
+        <p><strong>Lifespan:</strong> <%= @philosopher.birth_year.presence || "?" %>–<%= @philosopher.death_year.presence || "?" %></p>
+      <% end %>
+
+      <% if @philosopher.biography.present? %>
+        <p class="mb-1"><strong>Biography:</strong></p>
+        <p><%= simple_format(@philosopher.biography) %></p>
+      <% end %>
+    </div>
+    <% if logged_in? && is_administrator? %>
+      <div class="card-footer bg-white">
+        <%= button_to "Delete", @philosopher, method: :delete,
+              data: { confirm: "Delete this philosopher?" },
+              class: "btn btn-sm btn-danger" %>
+      </div>
+    <% end %>
+  </div>
+
+  <% if @philosopher.respond_to?(:quotes) %>
+    <div class="card border-0 shadow-sm mt-4">
+      <div class="card-body">
+        <h6 class="text-muted mb-3">Quotes by <%= [@philosopher.first_name, @philosopher.last_name].compact_blank.join(" ") %></h6>
+        <% if @philosopher.quotes.any? %>
+          <ul class="list-group list-group-flush">
+            <% @philosopher.quotes.each do |q| %>
+              <li class="list-group-item">
+                "<%= q.text.to_s.truncate(140) %>"
+                <div class="small text-muted mt-1">
+                  <% if q.publication_year.present? %>
+                    Year: <%= q.publication_year %>
+                  <% end %>
+                  <% if q.categories.any? %>
+                    • <%= q.categories.limit(3).pluck(:name).join(", ") %>
+                    <%= " +#{q.categories.count - 3}" if q.categories.count > 3 %>
+                  <% end %>
+                </div>
+                <div class="mt-2 d-flex gap-2">
+                  <%= link_to "Open", quote_path(q), class: "btn btn-sm btn-outline-primary" %>
+                  <% if logged_in? && (is_administrator? || current_user&.id == q.user_id) %>
+                    <%= link_to "Edit", edit_quote_path(q), class: "btn btn-sm btn-outline-secondary" %>
+                  <% end %>
+                </div>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="text-muted mb-0">No quotes recorded for this philosopher.</p>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>

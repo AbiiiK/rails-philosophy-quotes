@@ -1,0 +1,44 @@
+<!-- Philosopher form for creating and editing philosopher records - includes validation, name fields, lifespan dates, biography, and action buttons -->
+<%= form_with(model: @philosopher, local: true) do |f| %>
+  <% if @philosopher.errors.any? %>
+    <div class="alert alert-danger">
+      <h6 class="mb-2"><%= pluralize(@philosopher.errors.count, "error") %> prevented saving:</h6>
+      <ul class="mb-0">
+        <% @philosopher.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= f.label :first_name, "First Name", class: "form-label" %>
+    <%= f.text_field :first_name, class: "form-control", required: true, placeholder: "e.g. Socrates" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :last_name, "Last Name", class: "form-label" %>
+    <%= f.text_field :last_name, class: "form-control", placeholder: "e.g. Aristotle" %>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <%= f.label :birth_year, "Birth Year", class: "form-label" %>
+      <%= f.number_field :birth_year, class: "form-control", placeholder: "e.g. 384" %>
+    </div>
+    <div class="col-md-6">
+      <%= f.label :death_year, "Death Year", class: "form-label" %>
+      <%= f.number_field :death_year, class: "form-control", placeholder: "e.g. 322" %>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :biography, "Biography", class: "form-label" %>
+    <%= f.text_area :biography, class: "form-control", rows: 5, placeholder: "Brief biography or philosophical contribution..." %>
+  </div>
+
+  <div class="d-flex gap-2">
+    <%= f.submit(@philosopher.persisted? ? "Update Philosopher" : "Create Philosopher", class: "btn btn-primary") %>
+    <%= link_to "Cancel", (request.referer || philosophers_path), class: "btn btn-outline-secondary" %>
+  </div>
+<% end %>

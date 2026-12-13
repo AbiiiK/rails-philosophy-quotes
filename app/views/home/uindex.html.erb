@@ -1,0 +1,25 @@
+<!--User Dashboard - Personalized landing page for logged-in standard users -->
+<h2>Welcome, <%= current_user.first_name %>!</h2>
+
+<!-- Quick statistics showing user's quote activity -->
+<p>You have <%= @counts[:mine] %> total quotes.</p>
+
+<!-- Primary action buttons for quote management -->
+<div class="mb-3">
+  <%= link_to "Add New Quote", new_quote_path, class: "btn btn-success" %>
+  <%= link_to "View My Quotes", your_quotes_path, class: "btn btn-outline-primary" %>
+  <%= link_to "Edit My Profile", edit_user_path(current_user), class: "btn btn-outline-secondary" %>
+</div>
+
+<!-- Preview of user's most recent quotes -->
+<h4>Your Recent Quotes</h4>
+<% @my_quotes.each do |q| %>
+  <div class="card mb-3">
+    <div class="card-body">
+      <!-- Display quote text -->
+      <blockquote class="blockquote">"<%= q.text %>"</blockquote>
+      <!-- When the quote was added -->
+      <small>Shared on <%= q.created_at.strftime("%B %d, %Y") %></small>
+    </div>
+  </div>
+<% end %>

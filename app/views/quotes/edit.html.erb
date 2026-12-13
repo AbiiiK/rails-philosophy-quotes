@@ -1,0 +1,4 @@
+<!-- Edit quote page allowing users to modify their existing quotes or administrators to edit any quote - uses shared form partial -->
+<h2>Edit Quote</h2>
+<%= render "form", quote: @quote %>
+<%= link_to "Back", quote_path(@quote), class:"btn btn-outline-secondary mt-3" %>

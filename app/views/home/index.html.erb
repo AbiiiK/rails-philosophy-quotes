@@ -1,0 +1,33 @@
+<!-- Public Homepage - Landing page for all visitors - showcases public quotes and site introduction -->
+<h1>Welcome to MyQuote</h1>
+<p class="lead">Discover and share timeless wisdom from great thinkers.</p>
+
+<!-- Display recently added public quotes to engage visitors -->
+<h3>Recently Added Public Quotes</h3>
+<hr />
+
+<!-- Loop through and display each public quote with full details -->
+<% @quotes.each do |quote| %>
+  <div class="card mb-3 shadow-sm">
+    <div class="card-body">
+      <!-- The actual quote text -->
+      <blockquote class="blockquote mb-2">"<%= quote.text %>"</blockquote>
+      
+      <!-- Philosopher attribution with fallback for anonymous quotes -->
+      <footer class="blockquote-footer mb-2">
+        <%= quote.philosopher&.full_name || "Unknown Philosopher" %>
+      </footer>
+      
+      <!-- Quote metadata - who shared it and when -->
+      <small class="text-muted d-block mb-2">
+        Shared by <%= quote.user.first_name %> – <%= quote.created_at.strftime("%B %d, %Y") %>
+      </small>
+
+      <!-- Call-to-action button to view full quote details -->
+      <%= link_to "Show Quote", quote_path(quote), class: "btn btn-sm btn-info" %>
+    </div>
+  </div>
+<% end %>
+
+<!-- Navigation to browse all available quotes -->
+<%= link_to "View All Quotes", quotes_path, class: "btn btn-primary mt-3" %>

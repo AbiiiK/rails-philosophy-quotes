@@ -1,0 +1,44 @@
+<!-- Quote form for creating and editing quotes - includes validation, text area, philosopher selection, category assignment, visibility settings, and JavaScript for dynamic category removal -->
+<% if @quote.errors.any? %>
+  <div class="alert alert-danger">
+    <ul><% @quote.errors.full_messages.each { |m| %><li><%= m %></li><% } %></ul>
+  </div>
+<% end %>
+
+<%= form_with(model: @quote, local: true) do |f| %>
+  <%= f.hidden_field :user_id, value: current_user.id %>
+
+  <div class="form-group mb-2"><%= f.text_area :text, placeholder:"Quote text", class:"form-control" %></div>
+  <div class="form-group mb-2"><%= f.text_field :publication_year, placeholder:"Year", class:"form-control" %></div>
+  <div class="form-group mb-2"><%= f.text_field :comment, placeholder:"Comment", class:"form-control" %></div>
+  <div class="form-group mb-3">
+    <%= f.label :philosopher_id, "Philosopher" %>
+    <%= f.collection_select :philosopher_id, Philosopher.all, :id, :full_name, {include_blank:true}, class:"form-select" %>
+  </div>
+
+  <div class="form-check mb-3"><%= f.label(:is_public, "Public") %> <%= f.check_box :is_public %></div>
+
+  <h5>Categories</h5>
+  <% @quote.quote_categories.each do |qc| %>
+    <%= f.fields_for :quote_categories, qc do |qcf| %>
+      <div class="category-field mb-2">
+        <%= qcf.collection_select :category_id, Category.all, :id, :name, {include_blank:true}, class:"form-select w-auto d-inline-block" %>
+        <%= link_to "[-] Remove", "#", class:"remove-category text-danger" %>
+        <%= qcf.hidden_field :_destroy, value:"0", class:"_destroy-field" %>
+      </div>
+    <% end %>
+  <% end %>
+
+  <%= f.submit "Save Quote", class:"btn btn-primary mt-3" %>
+<% end %>
+
+<script>
+document.addEventListener('click', e=>{
+  if(e.target.classList.contains('remove-category')){
+    e.preventDefault();
+    const field=e.target.closest('.category-field');
+    field.querySelector('._destroy-field').value='1';
+    field.style.display='none';
+  }
+});
+</script>

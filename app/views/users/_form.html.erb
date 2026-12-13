@@ -1,0 +1,25 @@
+<!-- User form for registration and profile updates - handles both account creation and editing with role-based field visibility for administrators -->
+<%= form_with(model: user, local: true) do |form| %>
+  <% if user.errors.any? %>
+    <div class="alert alert-danger"><ul><% user.errors.full_messages.each{|e|%><li><%= e %></li><% } %></ul></div>
+  <% end %>
+
+  <%= form.text_field :first_name, placeholder:"First Name", class:"form-control mb-2" %>
+  <%= form.text_field :last_name, placeholder:"Last Name", class:"form-control mb-2" %>
+  <%= form.email_field :email, placeholder:"Email", class:"form-control mb-2" %>
+  <%= form.password_field :password, placeholder:"Password", class:"form-control mb-2" %>
+  <%= form.password_field :password_confirmation, placeholder:"Confirm Password", class:"form-control mb-3" %>
+
+  <% if is_administrator? %>
+    <div class="form-check mb-3">
+      <%= form.label :is_admin, "Administrator" %>
+      <%= form.check_box :is_admin %>
+    </div>
+    <%= form.select :status, ['Active','Suspended','Banned'], {}, class:"form-select mb-3" %>
+  <% else %>
+    <%= form.hidden_field :is_admin, value:false %>
+    <%= form.hidden_field :status, value:"Active" %>
+  <% end %>
+
+  <%= form.submit (logged_in? ? "Update" : "Create Account"), class:"btn btn-primary" %>
+<% end %>

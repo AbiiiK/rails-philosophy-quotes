@@ -1,0 +1,73 @@
+<!-- Quote display partial showing comprehensive quote details including text, categories, publication year, user information, and full philosopher details when available -->
+<div id="<%= dom_id quote %>">
+  <p>
+    <strong>Quote:</strong>
+    <%= quote.text %>
+  </p>
+
+  <p>
+    <strong>Category:</strong>
+    <%= quote.categories.pluck(:name).join(', ') %>
+  </p>
+
+  <% if quote.publication_year %>
+    <p>
+      <strong>Publication year:</strong>
+      <%= quote.publication_year %>
+    </p>
+  <% end %>
+
+  <p>
+    <strong>User's first name:</strong>
+    <%= quote.user.first_name %>
+  </p>
+
+  <% if quote.comment %>
+    <p>
+      <strong>User comment:</strong>
+      <%= quote.comment %>
+    </p>
+  <% end %>
+
+  <% if quote.philosopher %>
+    <% if quote.philosopher.first_name %>
+      <p>
+        <strong>Philosopher's first name:</strong>
+        <%= quote.philosopher.first_name %>
+      </p>
+    <% end %>
+
+    <% if quote.philosopher.last_name %>
+      <p>
+        <strong>Philosopher's last name:</strong>
+        <%= quote.philosopher.last_name %>
+      </p>
+    <% end %>
+
+    <% if quote.philosopher.birth_year %>
+      <p>
+        <strong>Philosopher birth year:</strong>
+        <%= quote.philosopher.birth_year %>
+      </p>
+    <% end %>
+
+    <% if quote.philosopher.death_year %>
+      <p>
+        <strong>Philosopher death year:</strong>
+        <%= quote.philosopher.death_year %>
+      </p>
+    <% end %>
+
+    <% if quote.philosopher.biography %>
+      <p>
+        <strong>Philosopher biography:</strong>
+        <%= quote.philosopher.biography %>
+      </p>
+    <% end %>
+  <% else %>
+    <p>
+      <strong>Philosopher:</strong>
+      Anonymous/Unknown
+    </p>
+  <% end %>
+</div>

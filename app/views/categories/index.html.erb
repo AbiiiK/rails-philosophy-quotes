@@ -1,0 +1,25 @@
+<!-- Categories Index Page - Main listing of all categories in the system -->
+<h2>Categories</h2>
+
+<!-- Only show "New Category" button to administrators -->
+<%= link_to "New Category", new_category_path, class:"btn btn-success mb-3" if is_administrator? %>
+
+<!-- Display categories in a styled list group -->
+<ul class="list-group">
+  <% @categories.each do |cat| %>
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <!-- Category name as a link to its detail page -->
+      <%= link_to cat.name, cat %>
+      
+      <!-- Admin-only actions for each category -->
+      <% if is_administrator? %>
+        <span>
+          <!-- Edit category button -->
+          <%= link_to "Edit", edit_category_path(cat), class:"btn btn-sm btn-warning" %>
+          <!-- Delete category button (immediate action) -->
+          <%= button_to "Delete", cat, method: :delete, class: "btn btn-sm btn-danger" %>
+        </span>
+      <% end %>
+    </li>
+  <% end %>
+</ul>

@@ -1,0 +1,6 @@
+<!-- User profile display page showing individual user details with edit option for profile management -->
+<h2><%= @user.first_name %> <%= @user.last_name %></h2>
+<p><strong>Email:</strong> <%= @user.email %></p>
+<p><strong>Status:</strong> <%= @user.status %></p>
+<p><strong>Role:</strong> <%= @user.is_admin? ? "Admin" : "User" %></p>
+<%= link_to "Edit Profile", edit_user_path(@user), class:"btn btn-primary" %>

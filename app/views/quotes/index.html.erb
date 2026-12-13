@@ -1,0 +1,21 @@
+<!-- Quotes index page displaying all quotes with appropriate visibility filtering - shows public quotes to all users and private quotes only to owners and administrators -->
+<h2>All Quotes</h2>
+<%= link_to "Add Quote", new_quote_path, class:"btn btn-success mb-3" if logged_in? %>
+
+<% @quotes.each do |q| %>
+  <div class="card mb-3">
+    <div class="card-body">
+      <blockquote class="blockquote">"<%= q.text %>"</blockquote>
+      <footer class="blockquote-footer">
+        <%= q.philosopher&.full_name || "Unknown" %>
+      </footer>
+      <small>Posted by <%= q.user.first_name %> — <%= q.is_public ? "Public" : "Private" %></small>
+      <div class="mt-2">
+        <%= link_to "Show", q, class:"btn btn-sm btn-info" %>
+        <% if logged_in? && (q.user == current_user || is_administrator?) %>
+          <%= link_to "Edit", edit_quote_path(q), class:"btn btn-sm btn-warning" %>
+          <%= button_to "Delete", q, method: :delete, class: "btn btn-sm btn-danger" %>          <% end %>
+      </div>
+    </div>
+  </div>
+<% end %>

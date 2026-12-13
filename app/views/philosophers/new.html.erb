@@ -1,0 +1,12 @@
+<!-- New philosopher creation page for administrators - uses shared form partial to add new philosophers to the system -->
+<% content_for :title, "New philosopher" %>
+
+<h1>New philosopher</h1>
+
+<%= render "form", philosopher: @philosopher %>
+
+<br>
+
+<div>
+  <%= link_to "Back to philosophers", philosophers_path %>
+</div>

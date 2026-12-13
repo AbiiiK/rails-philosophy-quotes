@@ -1,0 +1,46 @@
+<!-- CATEGORY SHOW PAGE -->
+<!-- Displays a single category and all quotes associated with it -->
+<h2><%= @category.name %></h2>
+<p class="mb-4">Quotes in this Category:</p>
+
+<!-- Check if there are any quotes in this category -->
+<% if @quotes.any? %>
+  <!-- Loop through each quote in the category -->
+  <% @quotes.each do |quote| %>
+    <div class="card mb-3">
+      <div class="card-body">
+        <!-- Display truncated quote text -->
+        <blockquote class="blockquote mb-2">
+          <p><%= quote.text.truncate(150) %></p>
+        </blockquote>
+        
+        <!-- Show philosopher information if available -->
+        <p><strong>Philosopher:</strong>
+          <% if quote.philosopher.present? %>
+            <%= link_to quote.philosopher.full_name, philosopher_path(quote.philosopher) %>
+          <% else %>
+            Unknown / Anonymous
+          <% end %>
+        </p>
+
+        <!-- Action buttons for the quote -->
+        <%= link_to "See Quote", quote_path(quote), class: "btn btn-sm btn-info" %>
+
+        <!-- Edit/Delete buttons only shown to quote owner or administrators -->
+        <% if is_administrator? || current_user == quote.user %>
+          <%= link_to "Edit", edit_quote_path(quote), class: "btn btn-sm btn-warning" %>
+          <%= link_to "Delete", quote,
+                method: :delete,
+                data: { confirm: "Delete this quote?" },
+                class: "btn btn-sm btn-danger" %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+<% else %>
+  <!-- Message shown when category has no quotes -->
+  <p>No quotes found in this category.</p>
+<% end %>
+
+<!-- Navigation back to categories list -->
+<%= link_to "Back to Categories", categories_path, class: "btn btn-secondary mt-3" %>

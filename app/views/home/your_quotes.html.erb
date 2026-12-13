@@ -1,0 +1,53 @@
+<!-- User quotes management page - Dedicated page for users to view and manage all their quotes -->
+<h3>Your Quotes</h3>
+<hr />
+
+<!-- Check if user has any quotes to display -->
+<% if @quotes.present? %>
+  <!-- Loop through each of the user's quotes -->
+  <% @quotes.each do |quote| %>
+    <div class="card bg-body-tertiary" style="margin-bottom:10px">
+      <div class="card-body">
+        <!-- Quote title (truncated text) -->
+        <h4 class="card-title"><%= quote.text.truncate(100) %></h4>
+        
+        <!-- Comprehensive quote metadata -->
+        <p class="card-text">
+          <!-- Categories assigned to this quote -->
+          <strong>Category:</strong> <%= quote.categories.pluck(:name).join(', ') %><br />
+          
+          <!-- Publication year if available -->
+          <% if quote.publication_year %>
+            <strong>Publication year:</strong> <%= quote.publication_year %><br />
+          <% end %>
+          
+          <!-- Quote owner information -->
+          <strong>User's first name:</strong> <%= quote.user.first_name %><br />
+          
+          <!-- User's personal comment on the quote -->
+          <% if quote.comment %>
+            <strong>User comment:</strong> <%= quote.comment.truncate(50) %><br />
+          <% end %>
+          
+          <!-- Philosopher attribution with fallback -->
+          <% if quote.philosopher %>
+            <strong>Philosopher:</strong> <%= quote.philosopher.first_name %> <%= quote.philosopher.last_name %><br />
+          <% else %>
+            <strong>Philosopher:</strong> Anonymous/Unknown<br />
+          <% end %>
+          
+          <!-- Quote visibility setting -->
+          <strong>Visibility:</strong> <%= quote.is_public ? 'Public' : 'Private' %><br />
+          
+          <!-- Link to view full quote details -->
+          [<a href="/quotes/<%= quote.id %>">Read full quote</a>]
+        </p>
+      </div>
+    </div>
+  <% end %>
+<% else %>
+  <!-- Empty state message for users with no quotes -->
+  <p>You haven't created any quotes yet.</p>
+  <!-- Call-to-action to create first quote -->
+  <%= link_to "Create your first quote", new_quote_path, class: "btn btn-primary" %>
+<% end %>

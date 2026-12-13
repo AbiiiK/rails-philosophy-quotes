@@ -1,0 +1,33 @@
+<!-- User display partial showing basic user profile information - used when rendering user details in various views across the application -->
+<div id="<%= dom_id user %>">
+  <p>
+    <strong>First name:</strong>
+    <%= user.first_name %>
+  </p>
+
+  <p>
+    <strong>Last name:</strong>
+    <%= user.last_name %>
+  </p>
+
+  <p>
+    <strong>Email:</strong>
+    <%= user.email %>
+  </p>
+
+  <p>
+    <strong>Password digest:</strong>
+    <%= user.password_digest %>
+  </p>
+
+  <p>
+    <strong>Is admin:</strong>
+    <%= user.is_admin %>
+  </p>
+
+  <p>
+    <strong>Status:</strong>
+    <%= user.status %>
+  </p>
+
+</div>

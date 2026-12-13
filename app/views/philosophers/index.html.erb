@@ -1,0 +1,17 @@
+<!-- Philosophers index page listing all philosophers with admin management options - includes add, edit, and delete functionality -->
+<h2>Philosophers</h2>
+<%= link_to "Add Philosopher", new_philosopher_path, class:"btn btn-success mb-3" if is_administrator? %>
+
+<ul class="list-group">
+  <% @philosophers.each do |p| %>
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <%= link_to p.full_name, p %>
+      <% if is_administrator? %>
+        <span>
+          <%= link_to "Edit", edit_philosopher_path(p), class:"btn btn-sm btn-warning" %>
+          <%= link_to "Delete", p, data: { confirm: "Delete this philosopher?" }, method: :delete, class:"btn btn-sm btn-danger" %>
+        </span>
+      <% end %>
+    </li>
+  <% end %>
+</ul>

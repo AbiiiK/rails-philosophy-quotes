@@ -1,0 +1,27 @@
+<!-- Administrator Dashboard - Overview page for administrators with site statistics and recent activity -->
+<h2>Administrator Dashboard</h2>
+<hr>
+
+<!-- Statistics cards showing key site metrics -->
+<div class="row text-center">
+  <div class="col-md-3"><div class="card p-3"><strong>Users:</strong> <%= @stats[:users] %></div></div>
+  <div class="col-md-3"><div class="card p-3"><strong>Total Quotes:</strong> <%= @stats[:quotes] %></div></div>
+  <div class="col-md-3"><div class="card p-3"><strong>Public:</strong> <%= @stats[:public] %></div></div>
+  <div class="col-md-3"><div class="card p-3"><strong>Private:</strong> <%= @stats[:private] %></div></div>
+</div>
+
+<!-- Recent user registrations for admin monitoring -->
+<h4 class="mt-4">Recent Users</h4>
+<ul>
+  <% @recent_users.each do |u| %>
+    <li><%= u.first_name %> <%= u.last_name %> – <%= u.status %></li>
+  <% end %>
+</ul>
+
+<!-- Recent quote submissions for content review -->
+<h4 class="mt-4">Recent Quotes</h4>
+<ul>
+  <% @recent_quotes.each do |q| %>
+    <li>“<%= q.text.truncate(60) %>” – <%= q.user.first_name %></li>
+  <% end %>
+</ul>

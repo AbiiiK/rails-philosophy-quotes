@@ -1,0 +1,25 @@
+<!-- Category Form Partial - Used for both creating new categories and editing existing ones -->
+<%= form_with(model: @category) do |form| %>
+  <!-- Display validation errors if the category can't be saved -->
+  <% if @category.errors.any? %>
+    <div class="alert alert-danger">
+      <h6 class="mb-2"><%= pluralize(@category.errors.count, "error") %> prevented saving:</h6>
+      <ul class="mb-0">
+        <% @category.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <!-- Category name input field -->
+  <div class="mb-3">
+    <%= form.label :name, "Category Name", class: "form-label" %>
+    <%= form.text_field :name, class: "form-control", required: true %>
+  </div>
+
+  <!-- Submit button changes text based on whether we're creating or updating -->
+  <%= form.submit(@category.persisted? ? "Update Category" : "Create Category", class: "btn btn-primary") %>
+  <!-- Cancel button returns user to previous page or categories list -->
+  <%= link_to "Cancel", (request.referer || categories_path), class: "btn btn-outline-secondary ms-2" %>
+<% end %>

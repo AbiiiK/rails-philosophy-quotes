@@ -1,0 +1,56 @@
+<!-- Main Navigation Header - Provides site-wide navigation with role-based menu options -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <!-- Site branding and logo link to homepage -->
+    <%= link_to "MyQuote", root_path, class: "navbar-brand" %>
+    
+    <!-- Mobile menu toggle button for responsive design -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Main navigation menu container -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <!-- Public Navigation Items - Available to all users regardless of authentication status -->
+        <li class="nav-item"><%= link_to "Home", root_path, class: "nav-link" %></li>
+        <li class="nav-item"><%= link_to "Search", search_path, class: "nav-link" %></li>
+        <li class="nav-item"><%= link_to "Quotes", quotes_path, class: "nav-link" %></li>
+        <li class="nav-item"><%= link_to "Philosophers", philosophers_path, class: "nav-link" %></li>
+        <li class="nav-item"><%= link_to "Categories", categories_path, class: "nav-link" %></li>
+        <li class="nav-item"><%= link_to "About", about_path, class: "nav-link" %></li>
+
+        <!-- Authentication based navigation- Different menu options shown based on login status -->
+        <% if !logged_in? %>
+          <!-- Guest User Options - Shown when no user is logged in -->
+          <li class="nav-item"><%= link_to "Sign Up", new_user_path, class: "nav-link" %></li>
+          <li class="nav-item"><%= link_to "Sign In", login_path, class: "nav-link" %></li>
+        <% else %>
+          <!-- Logged in User Options - Role-based dropdown menus for different user types -->
+          <% if is_administrator? %>
+            <!-- Administrator Menu - Additional administrative functions for site management -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Admin</a>
+              <ul class="dropdown-menu">
+                <li><%= link_to "Dashboard", admin_path, class: "dropdown-item" %></li>
+                <li><%= link_to "Manage Users", users_path, class: "dropdown-item" %></li>
+              </ul>
+            </li>
+          <% else %>
+            <!-- Standard User New - Personal management options for regular users -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">User</a>
+              <ul class="dropdown-menu">
+                <li><%= link_to "My Dashboard", userhome_path, class: "dropdown-item" %></li>
+                <li><%= link_to "My Quotes", your_quotes_path, class: "dropdown-item" %></li>
+                <li><%= link_to "Add Quote", new_quote_path, class: "dropdown-item" %></li>
+              </ul>
+            </li>
+          <% end %>
+          <!-- Logout Option - Available to all authenticated users regardless of role -->
+          <li class="nav-item"><%= button_to "Logout", logout_path, method: :delete, class: "btn btn-link nav-link" %></li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</nav>

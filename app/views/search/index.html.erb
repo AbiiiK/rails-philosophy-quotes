@@ -1,0 +1,50 @@
+<!-- Search results page displaying quotes matching category queries - shows public quotes that match search criteria with detailed quote information -->
+<h3 style="padding-top: 10px;">Search for quotes by category</h3>
+
+<%= form_tag search_path, method: :get do %>
+  <div class="form-group" style="padding-bottom: 10px;">
+    <%= text_field_tag :category_query, params[:category_query],
+        placeholder: 'Enter a category name (minimum 2 characters)',
+        class: "form-control" %>
+  </div>
+  <%= submit_tag 'Search Quotes', class: "btn btn-primary" %>
+<% end %>
+
+<% if flash[:alert] %>
+  <div class="alert alert-warning mt-3">
+    <%= flash[:alert] %>
+  </div>
+<% end %>
+
+<% if params[:category_query].present? %>
+  <% if @quotematch.present? %>
+    <h4 style="padding-top: 15px;">Results:</h4>
+    <% @quotematch.each do |quote| %>
+      <div class="card mb-3 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title"><%= quote.text.truncate(100) %></h5>
+          <p class="card-text">
+            <strong>Categories:</strong>
+            <%= quote.categories.pluck(:name).join(', ') %><br />
+            <% if quote.publication_year.present? %>
+              <strong>Publication Year:</strong> <%= quote.publication_year %><br />
+            <% end %>
+            <% if quote.philosopher.present? %>
+              <strong>Philosopher:</strong>
+              <%= quote.philosopher.first_name %> <%= quote.philosopher.last_name %><br />
+            <% else %>
+              <strong>Philosopher:</strong> Anonymous / Unknown<br />
+            <% end %>
+            <% if quote.comment.present? %>
+              <strong>User Comment:</strong> <%= quote.comment.truncate(60) %><br />
+            <% end %>
+            <strong>Added by:</strong> <%= quote.user.first_name %>
+          </p>
+          <%= link_to "Show Quote", quote_path(quote), class: "btn btn-sm btn-info" %>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <p>No quotes found under the category "<%= params[:category_query] %>".</p>
+  <% end %>
+<% end %>
